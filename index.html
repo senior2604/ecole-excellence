@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>École Excellence</title>
+    <style>
+        /* ======== Styles généraux ======== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #0f0f23;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ======== Animations ======== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 20px #4a90e2, 0 0 40px #4a90e2;
+                box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+            }
+            50% { 
+                text-shadow: 0 0 30px #6bb6ff, 0 0 60px #6bb6ff;
+                box-shadow: 0 0 30px rgba(107, 182, 255, 0.5);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ======== Header ======== */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                linear-gradient(135deg, #667eea 0%, #764ba2 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(74, 144, 226, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(102, 126, 234, 0.3) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        header h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff, #9c88ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        header p {
+            font-size: 1.6em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: slideInLeft 1s ease-out 0.3s both;
+        }
+
+        header .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff);
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: slideInLeft 1s ease-out 0.6s both;
+        }
+
+        header .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        header .btn:hover::before {
+            left: 100%;
+        }
+
+        header .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(74, 144, 226, 0.6);
+        }
+
+        /* ======== Floating elements ======== */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-book {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(74, 144, 226, 0.2);
+            border-radius: 8px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-book:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-book:nth-child(2) { top: 60%; left: 85%; animation-delay: 2s; }
+        .floating-book:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+
+        /* ======== Section ======== */
+        section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 3em;
+            background: linear-gradient(45deg, #4a90e2, #9c88ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff);
+            border-radius: 2px;
+        }
+
+        /* ======== Programmes ======== */
+        .programmes-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .category-btn {
+            padding: 15px 30px;
+            background: rgba(74, 144, 226, 0.15);
+            border: 2px solid #4a90e2;
+            border-radius: 30px;
+            color: #4a90e2;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff);
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .programmes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .programme {
+            background: linear-gradient(145deg, #1a1a35, #2d2d50);
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(74, 144, 226, 0.2);
+            cursor: pointer;
+        }
+
+        .programme::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4a90e2, #6bb6ff, #9c88ff);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .programme:hover::before {
+            transform: scaleX(1);
+        }
+
+        .programme:hover {
+            transform: translateY(-15px);
+            box-shadow: 
+                0 25px 60px rgba(0,0,0,0.5),
+                0 0 40px rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+
+        .programme img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+            filter: brightness(0.9);
+        }
+
+        .programme:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .programme h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #6bb6ff;
+            font-weight: 600;
+        }
+
+        .programme p {
+            opacity: 0.85;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .programme-level {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(74, 144, 226, 0.2);
+            border: 1px solid #4a90e2;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #6bb6ff;
+            font-weight: 500;
+        }
+
+        .programme-duration {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        /* ======== Inscription ======== */
+        #inscription {
+            background: linear-gradient(145deg, #1a1a35, #2d2d50);
+            border-radius: 40px;
+            margin: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #inscription::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff, #9c88ff, #4a90e2);
+            border-radius: 40px;
+            z-index: -1;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        form {
+            background: transparent;
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 600px;
+            margin: auto;
+            display: grid;
+            gap: 25px;
+        }
+
+        form input,
+        form select {
+            padding: 20px 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(74, 144, 226, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 1.1em;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 25px rgba(74, 144, 226, 0.4);
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        form select option {
+            background: #2d2d50;
+            color: white;
+        }
+
+        form button {
+            padding: 20px;
+            background: linear-gradient(45deg, #4a90e2, #6bb6ff);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        form button:hover::before {
+            left: 100%;
+        }
+
+        form button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.5);
+        }
+
+        /* ======== Stats Section ======== */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 80px 20px;
+            margin: 80px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .stat {
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ======== Footer ======== */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            border-top: 2px solid rgba(74, 144, 226, 0.3);
+            margin-top: 100px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* ======== Responsive ======== */
+        @media(max-width: 768px) {
+            header h1 { font-size: 2.8em; }
+            header p { font-size: 1.3em; }
+            .programmes { grid-template-columns: 1fr; }
+            section { padding: 60px 15px; }
+            form { padding: 30px 25px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="floating-elements">
+            <div class="floating-book"></div>
+            <div class="floating-book"></div>
+            <div class="floating-book"></div>
+        </div>
+        <div class="header-content">
+            <h1>École Excellence</h1>
+            <p>Éducation Européenne – Innovation • Excellence • Avenir</p>
+            <a href="#inscription" class="btn">Rejoignez-nous</a>
+        </div>
+    </header>
+
+    <!-- Programmes -->
+    <section id="programmes">
+        <h2>Nos Formations</h2>
+        
+        <div class="programmes-categories">
+            <div class="category-btn active" onclick="showCategory('all')">Tous</div>
+            <div class="category-btn" onclick="showCategory('sciences')">Sciences</div>
+            <div class="category-btn" onclick="showCategory('tech')">Technologie</div>
+            <div class="category-btn" onclick="showCategory('arts')">Arts & Lettres</div>
+            <div class="category-btn" onclick="showCategory('business')">Business</div>
+        </div>
+
+        <div class="programmes">
+            
+
+            <!-- Technologie -->
+            <div class="programme tech">
+                <div class="programme-duration">4 ans</div>
+                <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=300&fit=crop" alt="Informatique">
+                <h3>Génie Informatique</h3>
+                <p>Développement logiciel, intelligence artificielle, cybersécurité et systèmes distribués.</p>
+                <div class="programme-level">Master</div>
+            </div>
+
+            
+            <div class="programme tech">
+                <div class="programme-duration">2 ans</div>
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" alt="Data Science">
+                <h3>Science des Données</h3>
+                <p>Big Data, analyse statistique, machine learning et visualisation de données.</p>
+                <div class="programme-level">Spécialisation</div>
+            </div>
+
+            
+            <div class="programme arts">
+                <div class="programme-duration">4 ans</div>
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop" alt="Design">
+                <h3>Design Numérique</h3>
+                <p>UX/UI Design, design graphique, animation 3D et réalité virtuelle.</p>
+                <div class="programme-level">Master</div>
+            </div>
+
+            <div class="programme arts">
+                <div class="programme-duration">2 ans</div>
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop" alt="Communication">
+                <h3>Communication Multimédia</h3>
+                <p>Marketing digital, production audiovisuelle et stratégies de communication.</p>
+                <div class="programme-level">BTS</div>
+            </div>
+
+            <!-- Business -->
+            <div class="programme business">
+                <div class="programme-duration">3 ans</div>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="Business">
+                <h3>Management International</h3>
+                <p>Gestion d'entreprise, commerce international et entrepreneuriat digital.</p>
+                <div class="programme-level">Bachelor</div>
+            </div>
+
+            <div class="programme business">
+                <div class="programme-duration">2 ans</div>
+                <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=300&fit=crop" alt="Finance">
+                <h3>Finance & Fintech</h3>
+                <p>Finance quantitative, blockchain, cryptomonnaies et trading algorithmique.</p>
+                <div class="programme-level">Master Pro</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-section">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Taux de réussite</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">2,500+</div>
+                <div class="stat-label">Étudiants diplômés</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Partenaires entreprises</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Pays représentés</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inscription -->
+    <section id="inscription">
+        <h2>Candidature</h2>
+        <form id="candidatureForm">
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Adresse email" required>
+            <input type="tel" placeholder="Téléphone" required>
+            <input type="date" required>
+            <select required>
+                <option value="">Sélectionner une formation</option>
+                <option value="sciences-fond">Sciences Fondamentales</option>
+                <option value="prepa-med">Prépa Médecine</option>
+                <option value="genie-info">Génie Informatique</option>
+                <option value="robotique-ia">Robotique & IA</option>
+                <option value="data-science">Science des Données</option>
+                <option value="litterature">Littérature Européenne</option>
+                <option value="design-num">Design Numérique</option>
+                <option value="comm-multi">Communication Multimédia</option>
+                <option value="management">Management International</option>
+                <option value="finance-fintech">Finance & Fintech</option>
+            </select>
+            <select required>
+                <option value="">Niveau d'études actuel</option>
+                <option value="bac">Baccalauréat</option>
+                <option value="bac+1">Bac +1</option>
+                <option value="bac+2">Bac +2</option>
+                <option value="bac+3">Bac +3</option>
+                <option value="bac+4">Bac +4</option>
+                <option value="autre">Autre</option>
+            </select>
+            <button type="submit">Envoyer ma candidature</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 École Excellence - Établissement d'Enseignement Supérieur</p>
+        <p>📍 Lome-Togo | ☎️ +228 97 36 04 75</p>
+        <p>✉️ admissions@ecole-excellence.eu | 🌐 www.ecole-excellence.eu</p>
+    </footer>
+
+    <script>
+        // Fonction pour filtrer les programmes par catégorie
+        function showCategory(category) {
+            const programmes = document.querySelectorAll('.programme');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Réinitialiser les boutons
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Afficher/masquer les programmes
+            programmes.forEach(programme => {
+                if (category === 'all' || programme.classList.contains(category)) {
+                    programme.style.display = 'block';
+                    programme.style.animation = 'fadeInUp 0.6s ease-out';
+                } else {
+                    programme.style.display = 'none';
+                }
+            });
+        }
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.programme, .stat').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Animation des statistiques
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCount = () => {
+                    if (current < target) {
+                        current += increment;
+                        stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '') + (stat.textContent.includes('%') ? '%' : '');
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        stat.textContent = target + (stat.textContent.includes('+') ? '+' : '') + (stat.textContent.includes('%') ? '%' : '');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Observer pour les stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        statsObserver.observe(document.querySelector('.stats-section'));
+
+        // Gestion du formulaire de candidature
+        document.getElementById('candidatureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.textContent = '✓ Candidature envoyée !';
+            button.style.background = 'linear-gradient(45deg, #4CAF50, #66BB6A)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(45deg, #4a90e2, #6bb6ff)';
+                this.reset();
+            }, 3000);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Effet parallaxe sur le header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-book');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+
+</body>
+</html>
